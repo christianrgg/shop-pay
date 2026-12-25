@@ -1,36 +1,37 @@
 import mongoose from "mongoose";
-const connection = {};
+
+let cached = global._mongooseCache;
+if (!cached) {
+  cached = global._mongooseCache = { conn: null, promise: null };
+}
 
 async function connectDb() {
-  if (connection.isConnected) {
-    console.log("Already connected to the database.");
-    return;
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
   }
-  if (mongoose.connections.length > 0) {
-    connection.isConnected = mongoose.connections[0].readyState;
-    if (connection.isConnected === 1) {
-      console.log("Use previous connection to the database.");
-      return;
-    }
-    await mongoose.disconnect();
+
+  if (!cached.promise) {
+    mongoose.set("strictQuery", false);
+    cached.promise = mongoose
+      .connect(process.env.MONGODB_URL, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+      })
+      .then((m) => m)
+      .catch((err) => {
+        cached.promise = null;
+        throw err;
+      });
   }
-  const db = await mongoose.connect(process.env.MONGODB_URL, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
-  console.log("New connection to the database.");
-  connection.isConnected = db.connections[0].readyState;
+
+  cached.conn = await cached.promise;
+  return cached.conn;
 }
 
 async function disconnectDb() {
-  if (connection.isConnected) {
-    if (process.env.NODE_ENV === "production") {
-      await mongoose.disconnect();
-      connection.isConnected = false;
-    } else {
-      console.log("Not disconnecting from the database.");
-    }
-  }
+  // In Next.js / Vercel serverless, keep the Mongoose connection warm across
+  // concurrent and subsequent requests to avoid closing an active topology.
+  return;
 }
 
 const db = { connectDb, connectDB: connectDb, disconnectDb };
