@@ -1,11 +1,10 @@
-import styles from "./styles.module.scss";
 import * as React from "react";
 import { styled } from "@mui/material/styles";
 import { BiRightArrow } from "react-icons/bi";
 import MuiAccordion from "@mui/material/Accordion";
 import MuiAccordionSummary from "@mui/material/AccordionSummary";
 import MuiAccordionDetails from "@mui/material/AccordionDetails";
-
+import styles from "./styles.module.scss";
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
 ))(({ theme }) => ({
@@ -68,8 +67,8 @@ export default function Accordian({ details }) {
           </div>
         </AccordionDetails>
         <AccordionDetails className="scrollbar">
-          {details.slice(1, details.length).map((info, i) => (
-            <div className={styles.infos__accordian_grid} key={i}>
+          {details.slice(1, details.length).map((info) => (
+            <div className={styles.infos__accordian_grid}>
               <span>{info.name}:</span>
               <span>{info.value}</span>
             </div>
