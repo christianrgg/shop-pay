@@ -237,7 +237,7 @@ $cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .user__swiper {
   position: relative;
-  margin-left: 2rem;
+  margin: 0 auto;
   .swiper-slide {
     display: flex;
     align-items: center;
@@ -247,7 +247,9 @@ $cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
     font-weight: bold;
     color: #fff;
     img {
-      height: 240px !important;
+      height: 215px !important;
+      width: 100%;
+      object-fit: cover;
     }
   }
 }

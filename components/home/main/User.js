@@ -1,11 +1,11 @@
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import Link from "next/link";
 import styles from "./styles.module.scss";
 import { IoSettingsOutline } from "react-icons/io5";
 import { HiOutlineClipboardList } from "react-icons/hi";
 import { BsHeart } from "react-icons/bs";
 import { AiOutlineMessage } from "react-icons/ai";
-import React, { useRef, useState } from "react";
+import React from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 
@@ -15,12 +15,13 @@ import "swiper/css/effect-cards";
 // import required modules
 import { EffectCards, Navigation } from "swiper";
 import { userSwiperArray } from "../../../data/home";
+
 export default function User() {
   const { data: session } = useSession();
   return (
     <div className={styles.user}>
       <img
-        src="../../../images/userHeader.jpg"
+        src="/images/userheader.jpg"
         alt=""
         className={styles.user__header}
       />
@@ -33,12 +34,12 @@ export default function User() {
         ) : (
           <div className={styles.user__infos}>
             <img
-              src="https://res.cloudinary.com/dmhcnhtng/image/upload/v1664642478/992490_b0iqzq.png"
+              src="https://res.cloudinary.com/ddfzagwob/image/upload/v1679775035/shoppay/992490_b0iqzq_qubaae.png"
               alt=""
             />
             <div className={styles.user__infos_btns}>
-              <button>Register</button>
-              <button>Login</button>
+              <button onClick={() => signIn()}>Register</button>
+              <button onClick={() => signIn()}>Login</button>
             </div>
           </div>
         )}
@@ -51,21 +52,21 @@ export default function User() {
             </Link>
           </li>
           <li>
-            <Link href="" legacyBehavior>
+            <Link href="/profile/orders" legacyBehavior>
               <a>
                 <HiOutlineClipboardList />
               </a>
             </Link>
           </li>
           <li>
-            <Link href="" legacyBehavior>
+            <Link href="/profile/address" legacyBehavior>
               <a>
                 <AiOutlineMessage />
               </a>
             </Link>
           </li>
           <li>
-            <Link href="" legacyBehavior>
+            <Link href="/profile" legacyBehavior>
               <a>
                 <BsHeart />
               </a>
@@ -73,11 +74,7 @@ export default function User() {
           </li>
         </ul>
         <div className={styles.user__swiper}>
-          <img
-            src="https://assets.stickpng.com/images/5a5a6d2414d8c4188e0b088d.png"
-            alt=""
-            className={styles.new}
-          />
+          <span className={styles.new}>NEW</span>
           <Swiper
             effect={"cards"}
             grabCursor={true}
@@ -86,13 +83,13 @@ export default function User() {
             className="user__swiper"
             style={{
               maxWidth: "180px",
-              height: "240px",
-              marginTop: "1rem",
+              height: "215px",
+              marginTop: "0.75rem",
             }}
           >
-            {userSwiperArray.map((item) => (
-              <SwiperSlide>
-                <Link href="">
+            {userSwiperArray.map((item, i) => (
+              <SwiperSlide key={i}>
+                <Link href="/browse">
                   <img src={item.image} alt="" />
                 </Link>
               </SwiperSlide>
@@ -101,7 +98,7 @@ export default function User() {
         </div>
       </div>
       <img
-        src="../../../images/userHeader.jpg"
+        src="/images/userheader.jpg"
         alt=""
         className={styles.user__footer}
       />
