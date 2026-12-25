@@ -154,7 +154,8 @@ export default function Infos({ product, setActiveImg }) {
           <div className={styles.infos__sizes_wrap}>
             {product.sizes.map((size, i) => (
               <Link
-                href={`/product/${product.slug}?style=${router.query.style}&size=${i}`}
+                key={i}
+                href={`/product/${product.slug}?style=${router.query.style || 0}&size=${i}`}
               >
                 <div
                   className={`${styles.infos__sizes_size} ${
@@ -172,14 +173,30 @@ export default function Infos({ product, setActiveImg }) {
           {product.colors &&
             product.colors.map((color, i) => (
               <span
-                className={i == router.query.style ? styles.active_color : ""}
+                key={i}
+                className={
+                  i == (router.query.style || 0) ? styles.active_color : ""
+                }
                 onMouseOver={() =>
                   setActiveImg(product.subProducts[i].images[0].url)
                 }
                 onMouseLeave={() => setActiveImg("")}
               >
-                <Link href={`/product/${product.slug}?style=${i}`}>
-                  <img src={color.image} alt="" />
+                <Link
+                  href={`/product/${product.slug}?style=${i}`}
+                  style={{ display: "block", width: "100%", height: "100%" }}
+                >
+                  {color.image ? (
+                    <img src={color.image} alt="" />
+                  ) : (
+                    <div
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        backgroundColor: color.color || "#222",
+                      }}
+                    />
+                  )}
                 </Link>
               </span>
             ))}

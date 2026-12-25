@@ -57,9 +57,12 @@
       gap: 1rem;
     }
     &_size {
-      width: 45px;
+      min-width: 45px;
       height: 45px;
-      border-radius: 50%;
+      padding: 0 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 14px;
       display: grid;
       place-items: center;
       border: 1px solid #e6e6e6;

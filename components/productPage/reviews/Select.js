@@ -58,7 +58,7 @@ export default function Select({ property, text, data, handleChange }) {
                     style={{ backgroundColor: `${item.color}` }}
                   >
                     <span>
-                      <img src={item.image} alt="" />
+                      {item.image ? <img src={item.image} alt="" /> : null}
                     </span>
                   </li>
                 );

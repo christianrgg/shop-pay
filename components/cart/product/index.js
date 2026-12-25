@@ -43,8 +43,8 @@ export default function Product({ product, selected, setSelected }) {
     <div className={`${styles.card} ${styles.product}`}>
       {product.quantity < 1 && <div className={styles.blur}></div>}
       <div className={styles.product__header}>
-        <img src="../../../images/store.webp" alt="" />
-        M74JJI Official Store
+        <img src="/images/store.webp" alt="" />
+        ShopPay Official Store
       </div>
       <div className={styles.product__image}>
         <div
@@ -70,7 +70,19 @@ export default function Product({ product, selected, setSelected }) {
             </div>
           </div>
           <div className={styles.product__style}>
-            <img src={product.color.image} alt="" />
+            {product.color?.image ? (
+              <img src={product.color.image} alt="" />
+            ) : (
+              <span
+                style={{
+                  width: "22px",
+                  height: "22px",
+                  borderRadius: "50%",
+                  backgroundColor: product.color?.color || "#222",
+                  display: "inline-block",
+                }}
+              />
+            )}
             {product.size && <span>{product.size}</span>}
             {product.price && <span>{product.price.toFixed(2)}$</span>}
             <MdOutlineKeyboardArrowRight />
