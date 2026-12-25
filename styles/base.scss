@@ -152,17 +152,16 @@ $cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 .mainSwiper {
   .swiper-slide {
     img {
-      // object-fit: contain;
+      width: 100%;
+      object-fit: cover;
     }
   }
 }
 .offers_swiper {
-  max-width: 700px;
-  transform: translateX(35%);
-  @media (max-width: 980px) {
-    transform: translateX(1%);
-    max-width: 750px;
-  }
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 12px 4px !important;
 
   .swiper {
     width: 100%;
@@ -170,54 +169,53 @@ $cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
   .swiper-slide {
+    position: relative;
     text-align: center;
     font-size: 18px;
     background: #fff;
-    /* Center slide text vertically */
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: -webkit-flex;
     display: flex;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    -webkit-justify-content: center;
     justify-content: center;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    -webkit-align-items: center;
     align-items: center;
-    width: 150px !important;
     border-radius: 10px !important;
-    height: 90% !important;
-    margin-top: 0.6rem !important;
+    height: 100% !important;
+    overflow: hidden;
     box-shadow: $shadow-1;
+    transition: transform 0.2s ease;
     &:hover {
-      transform: scale(1.03);
-      transition: 0.2s;
+      transform: scale(1.02);
+    }
+    a {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
     span {
       position: absolute;
       color: #fff;
+      z-index: 2;
       &:first-of-type {
-        bottom: 10px;
-        width: 90px;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0 12px;
         height: 25px;
+        line-height: 25px;
         border-radius: 50px;
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         background: $yellow-color;
       }
       &:last-of-type {
         font-style: italic;
-        top: -5px;
-        right: -5px;
+        top: 6px;
+        right: 6px;
         background: $redish-color;
-        height: 40px;
-        width: 40px;
+        height: 36px;
+        width: 36px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        font-size: 16px;
+        font-size: 13px;
         font-weight: 600;
         box-shadow: $shadow-1;
       }
@@ -227,6 +225,7 @@ $cubic-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   .swiper-slide img {
     position: absolute;
     top: 0;
+    left: 0;
     width: 100%;
     height: 100% !important;
     object-fit: cover !important;

@@ -1,6 +1,6 @@
 import styles from "./styles.module.scss";
 
-import { useRef, useState } from "react";
+import React from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 
@@ -23,16 +23,16 @@ export default function MainSwiper() {
           clickable: true,
         }}
         autoplay={{
-          delay: 2000,
+          delay: 3000,
           disableOnInteraction: false,
         }}
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
         className="mainSwiper"
       >
-        {[...Array(15).keys()].map((i) => (
-          <SwiperSlide>
-            <img src={`../../../images/swiper/${i + 1}.jpg`} alt="" />
+        {[...Array(10).keys()].map((i) => (
+          <SwiperSlide key={i}>
+            <img src={`/images/swiper/${i + 1}.jpg`} alt={`Banner ${i + 1}`} />
           </SwiperSlide>
         ))}
       </Swiper>
