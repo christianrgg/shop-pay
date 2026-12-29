@@ -30,8 +30,8 @@ export default function Top({ country }) {
           </li>
           <li className={styles.li}>
             <BsSuitHeart />
-            <Link href="/profile/whishlist">
-              <span>Whishlist</span>
+            <Link href="/profile/wishlist?tab=2&q=wishlist">
+              <span>Wishlist</span>
             </Link>
           </li>
           <li

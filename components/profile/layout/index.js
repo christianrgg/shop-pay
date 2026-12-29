@@ -2,13 +2,19 @@ import styles from "./styles.module.scss";
 import Head from "next/head";
 import Header from "../../header";
 import Sidebar from "../sidebar";
+
+const defaultCountry = {
+  name: "Mexico",
+  flag: "https://res.cloudinary.com/ddfzagwob/image/upload/v1677296699/shoppay/mexico_d5fjyu.png",
+};
+
 export default function Layout({ session, tab, children }) {
   return (
     <div className={styles.layout}>
       <Head>
-        <title>{session?.user?.name}</title>
+        <title>{session?.user?.name || "ShopPay Profile"}</title>
       </Head>
-      <Header />
+      <Header country={defaultCountry} />
       <div className={styles.layout__container}>
         <Sidebar
           data={{

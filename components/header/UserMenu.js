@@ -36,7 +36,7 @@ export default function UserMenu({ session }) {
           <Link href="/profile/address">Address</Link>
         </li>
         <li>
-          <Link href="/profile/whishlist">Whishlist</Link>
+          <Link href="/profile/wishlist?tab=2&q=wishlist">Wishlist</Link>
         </li>
       </ul>
     </div>

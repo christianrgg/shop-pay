@@ -77,6 +77,40 @@ const userSchema = new mongoose.Schema(
         },
         style: {
           type: String,
+          default: "0",
+        },
+        size: {
+          type: String,
+          default: "",
+        },
+        addedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+    wishlistBoards: [
+      {
+        name: {
+          type: String,
+          required: true,
+          trim: true,
+        },
+        items: [
+          {
+            product: {
+              type: ObjectId,
+              ref: "Product",
+            },
+            style: {
+              type: String,
+              default: "0",
+            },
+          },
+        ],
+        createdAt: {
+          type: Date,
+          default: Date.now,
         },
       },
     ],

@@ -66,7 +66,7 @@ export default function User() {
             </Link>
           </li>
           <li>
-            <Link href="/profile" legacyBehavior>
+            <Link href="/profile/wishlist?tab=2&q=wishlist" legacyBehavior>
               <a>
                 <BsHeart />
               </a>

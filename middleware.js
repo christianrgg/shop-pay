@@ -15,7 +15,8 @@ export async function middleware(req) {
     if (!session) return NextResponse.redirect(`${origin}`);
   }
   if (pathname.startsWith("/profile")) {
-    if (!session) return NextResponse.redirect(`${origin}`);
+    if (!session)
+      return NextResponse.redirect(`${origin}/signin?callbackUrl=${pathname}`);
   }
   if (pathname.startsWith("/admin")) {
     if (!session) return NextResponse.redirect(`${origin}`);
