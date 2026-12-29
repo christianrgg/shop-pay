@@ -15,6 +15,7 @@ import {
   AiOutlineUp,
 } from "react-icons/ai";
 import {
+  BiChevronLeft,
   BiChevronRight,
   BiCreditCard,
   BiGift,
@@ -83,6 +84,8 @@ export default function CustomerServicePage({
   const [timeLabel, setTimeLabel] = useState("");
   const chatEndRef = useRef(null);
   const tilesRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   // Service records state
   const [tickets, setTickets] = useState(initialTickets || []);
@@ -158,9 +161,22 @@ export default function CustomerServicePage({
     }
   };
 
-  const scrollTilesRight = () => {
+  const updateTilesScroll = () => {
+    const el = tilesRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateTilesScroll();
+    window.addEventListener("resize", updateTilesScroll);
+    return () => window.removeEventListener("resize", updateTilesScroll);
+  }, [activeTab]);
+
+  const scrollTiles = (dir) => {
     if (tilesRef.current) {
-      tilesRef.current.scrollBy({ left: 260, behavior: "smooth" });
+      tilesRef.current.scrollBy({ left: dir * 260, behavior: "smooth" });
     }
   };
 
@@ -446,7 +462,21 @@ export default function CustomerServicePage({
 
               {/* Horizontal Quick Action Tiles */}
               <div className={styles.cs__tilesWrap}>
-                <div className={styles.cs__tiles} ref={tilesRef}>
+                {canScrollLeft && (
+                  <button
+                    type="button"
+                    className={`${styles.cs__scrollBtn} ${styles.cs__scrollBtn_left}`}
+                    onClick={() => scrollTiles(-1)}
+                    aria-label="Previous actions"
+                  >
+                    <BiChevronLeft />
+                  </button>
+                )}
+                <div
+                  className={styles.cs__tiles}
+                  ref={tilesRef}
+                  onScroll={updateTilesScroll}
+                >
                   {quickActions.map((act) => (
                     <button
                       type="button"
@@ -459,14 +489,16 @@ export default function CustomerServicePage({
                     </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  className={styles.cs__scrollBtn}
-                  onClick={scrollTilesRight}
-                  aria-label="More actions"
-                >
-                  <BiChevronRight />
-                </button>
+                {canScrollRight && (
+                  <button
+                    type="button"
+                    className={`${styles.cs__scrollBtn} ${styles.cs__scrollBtn_right}`}
+                    onClick={() => scrollTiles(1)}
+                    aria-label="More actions"
+                  >
+                    <BiChevronRight />
+                  </button>
+                )}
               </div>
 
               {/* Embedded Interactive FAQ Card */}

@@ -330,11 +330,10 @@
 
   &__scrollBtn {
     position: absolute;
-    right: -6px;
     top: 50%;
     transform: translateY(-50%);
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #fff;
     border: 1px solid #e2e6ee;
@@ -344,9 +343,16 @@
     cursor: pointer;
     color: #333;
     z-index: 3;
+    transition: all 0.15s ease;
     &:hover {
       color: $blue-color;
       border-color: $blue-color;
+    }
+    &_left {
+      left: -6px;
+    }
+    &_right {
+      right: -6px;
     }
   }
 
