@@ -27,15 +27,15 @@ const links = [
     links: [
       {
         name: "About us",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "Contact us",
-        link: "",
+        link: "/customer-service",
       },
       {
         name: "Social Responsibility",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "",
@@ -48,23 +48,23 @@ const links = [
     links: [
       {
         name: "Shipping Info",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "Returns",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "How To Order",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "How To Track",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "Size Guide",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
     ],
   },
@@ -73,19 +73,19 @@ const links = [
     links: [
       {
         name: "Customer service",
-        link: "",
+        link: "/customer-service",
       },
       {
         name: "Terms and Conditions",
-        link: "",
+        link: "/customer-service?tab=faq",
       },
       {
         name: "Consumers (Transactions)",
-        link: "",
+        link: "/customer-service?tab=records",
       },
       {
         name: "Take our feedback survey",
-        link: "",
+        link: "/customer-service",
       },
     ],
   },

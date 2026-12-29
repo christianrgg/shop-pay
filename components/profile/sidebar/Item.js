@@ -48,9 +48,13 @@ export default function Item({ item, visible, index }) {
                   }
                 >
                   <Link
-                    href={`${link.link}?tab=${index}&q=${slugify(link.name, {
-                      lower: true,
-                    })}`}
+                    href={
+                      link.link.startsWith("/customer-service")
+                        ? link.link
+                        : `${link.link}?tab=${index}&q=${slugify(link.name, {
+                            lower: true,
+                          })}`
+                    }
                    legacyBehavior>
                     <a>{link.name}</a>
                   </Link>

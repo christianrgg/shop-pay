@@ -59,7 +59,7 @@ export default function User() {
             </Link>
           </li>
           <li>
-            <Link href="/profile/address" legacyBehavior>
+            <Link href="/customer-service" legacyBehavior>
               <a>
                 <AiOutlineMessage />
               </a>

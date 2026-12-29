@@ -20,13 +20,19 @@ export default function Top({ country }) {
           </li>
           <li className={styles.li}>
             <MdSecurity />
-            <span>Buyer Protection</span>
+            <Link href="/customer-service?tab=faq">
+              <span>Buyer Protection</span>
+            </Link>
           </li>
           <li className={styles.li}>
-            <span>Customer Service</span>
+            <Link href="/customer-service">
+              <span>Customer Service</span>
+            </Link>
           </li>
           <li className={styles.li}>
-            <span>Help</span>
+            <Link href="/customer-service?tab=faq">
+              <span>Help</span>
+            </Link>
           </li>
           <li className={styles.li}>
             <BsSuitHeart />
