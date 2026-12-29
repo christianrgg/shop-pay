@@ -1,6 +1,7 @@
 import styles from "./styles.module.scss";
 import Head from "next/head";
 import Header from "../../header";
+import Footer from "../../footer";
 import Sidebar from "../sidebar";
 
 const defaultCountry = {
@@ -24,6 +25,7 @@ export default function Layout({ session, tab, children }) {
         />
         <div className={styles.layout__content}>{children}</div>
       </div>
+      <Footer country={defaultCountry} />
     </div>
   );
 }
