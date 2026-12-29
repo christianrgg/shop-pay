@@ -205,7 +205,7 @@ export default function Browse({
           <div className={styles.browse__path}>Home / Browse</div>
           <div className={styles.browse__tags}>
             {categories.map((c) => (
-              <Link href="" key={c._id} legacyBehavior>
+              <Link href={`/browse?category=${c._id}`} key={c._id} legacyBehavior>
                 <a>{c.name}</a>
               </Link>
             ))}
@@ -457,16 +457,7 @@ export async function getServerSideProps(ctx) {
     }
     return styleRegex;
   }
-  let data = await axios
-    .get("https://api.ipregistry.co/?key=1i8mceb7ky4nhygy")
-    .then((res) => {
-      return res.data.location.country;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-  //-------------------------------------------------->
-  db.connectDb();
+  await db.connectDb();
   let productsDb = await Product.find({
     ...search,
     ...category,
@@ -487,7 +478,11 @@ export async function getServerSideProps(ctx) {
     .lean();
   let products =
     sortQuery && sortQuery !== "" ? productsDb : randomize(productsDb);
-  let categories = await Category.find().lean();
+  let activeCatIds = await Product.distinct("category");
+  let activeCatSet = new Set(activeCatIds.map((id) => id.toString()));
+  let categories = (await Category.find().sort({ name: 1 }).lean()).filter(
+    (c) => activeCatSet.has(c._id.toString())
+  );
   let subCategories = await SubCategory.find()
     .populate({
       path: "parent",

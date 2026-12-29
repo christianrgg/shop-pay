@@ -1,16 +1,12 @@
-import Image from "next/image";
 import styles from "../styles/Home.module.scss";
 import Header from "../components/header";
 import Footer from "../components/footer";
-import axios from "axios";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import Main from "../components/home/main";
 import FlashDeals from "../components/home/flashDeals";
-import Category from "../components/home/category";
+import CategoryCard from "../components/home/category";
 import db from "../utils/db";
 import {
-  gamingSwiper,
-  homeImprovSwiper,
   women_accessories,
   women_dresses,
   women_shoes,
@@ -19,43 +15,54 @@ import {
 import { useMediaQuery } from "react-responsive";
 import ProductsSwiper from "../components/productsSwiper";
 import Product from "../models/Product";
+import CategoryModel from "../models/Category";
 import ProductCard from "../components/productCard";
-export default function home({ country, products }) {
-  console.log("products", products);
+
+export default function Home({ country, products, categories }) {
   const { data: session } = useSession();
   const isMedium = useMediaQuery({ query: "(max-width:850px)" });
   const isMobile = useMediaQuery({ query: "(max-width:550px)" });
+
+  const findCatHref = (pattern) => {
+    const match = categories?.find((c) => pattern.test(c.name));
+    return match ? `/browse?category=${match._id}` : "/browse";
+  };
+
   return (
     <>
       <Header country={country} />
       <div className={styles.home}>
         <div className={styles.container}>
-          <Main />
+          <Main categories={categories} />
           <FlashDeals />
           <div className={styles.home__category}>
-            <Category
+            <CategoryCard
               header="Dresses"
               products={women_dresses}
               background="#5a31f4"
+              href={findCatHref(/women/i)}
             />
             {!isMedium && (
-              <Category
+              <CategoryCard
                 header="Shoes"
                 products={women_shoes}
                 background="#3c811f"
+                href={findCatHref(/shoe/i)}
               />
             )}
             {isMobile && (
-              <Category
+              <CategoryCard
                 header="Shoes"
                 products={women_shoes}
                 background="#3c811f"
+                href={findCatHref(/shoe/i)}
               />
             )}
-            <Category
+            <CategoryCard
               header="Accessories"
               products={women_accessories}
               background="#000"
+              href={findCatHref(/bag|accessor/i)}
             />
           </div>
           <ProductsSwiper products={women_swiper} />
@@ -70,21 +77,24 @@ export default function home({ country, products }) {
     </>
   );
 }
+
 export async function getServerSideProps() {
-  db.connectDb();
-  let products = await Product.find().sort({ createdAt: -1 }).lean();
-  let data = await axios
-    .get("https://api.ipregistry.co/?key=1i8mceb7ky4nhygy")
-    .then((res) => {
-      return res.data.location.country;
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+  await db.connectDb();
+  const [products, allCategories, activeCatIds] = await Promise.all([
+    Product.find().sort({ createdAt: -1 }).lean(),
+    CategoryModel.find().sort({ name: 1 }).lean(),
+    Product.distinct("category"),
+  ]);
+
+  const activeSet = new Set(activeCatIds.map((id) => id.toString()));
+  const categories = allCategories.filter((c) =>
+    activeSet.has(c._id.toString())
+  );
+
   return {
     props: {
       products: JSON.parse(JSON.stringify(products)),
-      // country: { name: data.name, flag: data.flag.emojitwo },
+      categories: JSON.parse(JSON.stringify(categories)),
       country: {
         name: "Mexico",
         flag: "https://res.cloudinary.com/ddfzagwob/image/upload/v1677296699/shoppay/mexico_d5fjyu.png",
@@ -92,15 +102,3 @@ export async function getServerSideProps() {
     },
   };
 }
-/*
-            <ProductsSwiper
-            products={gamingSwiper}
-            header="For Gamers"
-            bg="#2f82ff"
-          />
-          <ProductsSwiper
-            products={homeImprovSwiper}
-            header="House Improvements"
-            bg="#5a31f4"
-          />
-            */
