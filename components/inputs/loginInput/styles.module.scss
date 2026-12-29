@@ -11,6 +11,9 @@
   align-items: center;
   padding: 0 1rem;
   margin-bottom: 1rem;
+  &__password {
+    grid-template-columns: 15% 73% 12%;
+  }
   svg {
     width: 25px;
     height: 25px;
@@ -18,6 +21,8 @@
     fill: #6666669a;
   }
   input {
+    width: 100%;
+    min-width: 0;
     background: none;
     outline: none;
     border: none;
@@ -28,6 +33,22 @@
     &::placeholder {
       color: #aaa;
       font-weight: 500;
+    }
+  }
+  .eye__btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    svg {
+      width: 22px;
+      height: 22px;
+      transition: fill 0.15s ease;
+    }
+    &:hover svg {
+      fill: #333;
     }
   }
 }
